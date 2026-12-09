@@ -69,3 +69,8 @@ LOWE_RATIO = 0.75
 MIN_GOOD_MATCHES = 8
 RANSAC_REPROJ_THRESH = 5.0
 MIN_INLIERS = 12              # en la captura, el escudo de ~100 px dio 29-32
+
+# --- Evaluación / ground truth ---------------------------------------------
+MARCAS_EVALUADAS = tuple(BRANDS)                 # fcb, spotify, nike (kobe es reserva)
+TAMANOS_EVALUADOS = ("grande", "medio")          # "chico" no se anota ni se evalúa
+GT_TOL_BORDE_S = 1.0                             # tolerancia en los bordes de los intervalos
