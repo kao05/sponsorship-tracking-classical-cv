@@ -1,5 +1,8 @@
 Escolar/
-Data/videos
+data/
 .CV/
 __pycache__/
 *.pyc
+
+.github/
+
