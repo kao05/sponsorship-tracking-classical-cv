@@ -1,6 +1,6 @@
 """Umbrales y parámetros del proyecto en un solo lugar.
 
-Los valores marcados como INICIAL se calibran en la Etapa 3 con el ground truth.
+Los valores marcados como INICIAL se calibran en las Etapas 3 y 4 con el ground truth.
 """
 import math
 from pathlib import Path
@@ -63,19 +63,68 @@ MAX_GAP_FRAMES = math.ceil(MAX_GAP_S * TARGET_FPS)             # 8
 # Etiquetas de tamaño de la anotación (ancho del logo en px a REF_WIDTH)
 TAMANOS_PX = {"medio": 40, "grande": 100}   # menor a 40 = "chico", no se anota
 
-# --- Detector base: SIFT + Lowe + RANSAC (Etapa 3, INICIAL) ---------------
-SIFT_LOGO_WIDTH = 160         # ancho al que se redimensiona el logo antes de SIFT
+# --- Detector base: SIFT + Lowe + RANSAC (Etapa 3) ------------------------
+SIFT_LOGO_WIDTH = 160         # ancho al que se redimensiona el logo antes de extraer features
 LOWE_RATIO = 0.75
 MIN_GOOD_MATCHES = 8
 RANSAC_REPROJ_THRESH = 5.0
 MIN_INLIERS = 12              # en la captura, el escudo de ~100 px dio 29-32
 
+# --- Detectores unificados: SIFT, ORB y AKAZE (Etapa 4) -------------------
+DETECTORES_DISPONIBLES = ("sift", "orb", "akaze")
+METODOS_DETECCION = ("sift", "orb", "akaze", "template", "hibrido")
+HIBRIDO_DETECTOR_BASE = "orb" # detector primario rápido en CPU para el modo híbrido
+SIFT_CONTRAST_THRESH = 0.04
+ORB_NFEATURES = 2000
+ORB_EDGE_THRESHOLD = 15       # margen reducido para no perder puntos en logos de 60-160 px
+ORB_PATCH_SIZE = 15
+ORB_FAST_THRESH = 15
+AKAZE_THRESHOLD = 0.001
+LOWE_RATIOS = {
+    "sift": 0.75,
+    "orb": 0.78,
+    "akaze": 0.78,
+}
+
+# --- Prefiltro de color: retroproyección HSV / Lab (Etapa 4) --------------
+COLOR_ESPACIO = "lab"         # "lab" discrimina mejor variantes acromáticas que "hsv"
+COLOR_BINS_HSV = (30, 32)     # bins para (H, S)
+COLOR_BINS_LAB = (32, 32)     # bins para (a, b)
+COLOR_MIN_SAT = 45            # saturación mínima (0-255) para píxel cromático en HSV
+COLOR_MIN_VAL = 35            # brillo mínimo (0-255) en HSV
+COLOR_MIN_CHROMA_LAB = 18     # distancia mínima al gris neutro (a=128, b=128) en Lab
+COLOR_MIN_L_LAB = 30          # luminosidad mínima L en Lab
+COLOR_MIN_CHROMA_FRAC = 0.15  # fracción mínima de píxeles cromáticos en el logo para usar color
+COLOR_BACKPROJ_THRESH = 55    # umbral sobre el mapa de retroproyección (0-255)
+COLOR_ESCALA_PROCESO = 0.5    # factor de escala para acelerar retroproyección en CPU
+COLOR_ROI_PAD_FRAC = 0.20     # margen relativo alrededor de cada ROI candidata
+COLOR_MAX_ROIS = 12           # máximo de ROIs candidatas por variante y fotograma
+COLOR_MIN_COBERTURA = 0.12    # fracción mínima de píxeles activos para validar una bbox por color
+
+# --- Template Matching multiescala con bordes Canny (Etapa 4, calibrado) --
+TM_ANCHOS_BUSQUEDA = (56, 72, 90, 114, 144, 180)  # anchos en px a REF_WIDTH (evita ruido <56 px)
+TM_ANGULOS = (0.0,)           # rotaciones en grados; usar (-10.0, 0.0, 10.0) si hay inclinación
+TM_CANNY_LOW = 60
+TM_CANNY_HIGH = 150
+TM_BLUR_KERNEL = 5            # suavizado gaussiano de bordes para tolerar 1-2 px de deformación
+TM_ESCALA_FRAME = 0.75        # submuestreo del fotograma para acelerar matchTemplate en CPU
+TM_UMBRAL_SCORE = 0.55        # correlación mínima normalizada general (TM_CCOEFF_NORMED)
+TM_UMBRALES_MARCA = {
+    "fcb": 0.55,
+    "spotify": 0.78,
+    "nike": 0.65,
+}
+TM_NMS_IOU = 0.35             # supresión de no máximos entre escalas solapadas
+TM_PESO_COLOR = 0.04          # bonificación suave si la caja coincide con el modelo de color
+
+# Criterio de activación del respaldo (Etapa 4)
+FALLBACK_MIN_KEYPOINTS_REF = 15   # si la plantilla tiene menos keypoints, usar respaldo directo
+FALLBACK_MIN_INLIERS = MIN_INLIERS
+
 # --- Evaluación / ground truth ---------------------------------------------
 MARCAS_EVALUADAS = tuple(BRANDS)                 # fcb, spotify, nike (kobe es reserva)
 TAMANOS_EVALUADOS = ("grande", "medio")          # "chico" no se anota ni se evalúa
 GT_TOL_BORDE_S = 1.0                             # tolerancia en los bordes de los intervalos
-
-
 
 # Validación del cuadrilátero proyectado (Etapa 3, INICIAL)
 ESCALA_MIN = 0.15        # escala lineal mínima respecto a la referencia (160 px)
