@@ -74,3 +74,10 @@ MIN_INLIERS = 12              # en la captura, el escudo de ~100 px dio 29-32
 MARCAS_EVALUADAS = tuple(BRANDS)                 # fcb, spotify, nike (kobe es reserva)
 TAMANOS_EVALUADOS = ("grande", "medio")          # "chico" no se anota ni se evalúa
 GT_TOL_BORDE_S = 1.0                             # tolerancia en los bordes de los intervalos
+
+
+
+# Validación del cuadrilátero proyectado (Etapa 3, INICIAL)
+ESCALA_MIN = 0.15        # escala lineal mínima respecto a la referencia (160 px)
+ESCALA_MAX = 6.0
+MAX_RAZON_LADOS = 3.0    # razón máxima entre lados opuestos (perspectiva extrema = falso)
