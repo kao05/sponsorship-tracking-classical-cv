@@ -1,0 +1,10 @@
+marca,superficie,n_apariciones,frames_activos,frames_medidos,frames_seguidos,frames_predichos,tiempo_exposicion_s,exposicion_video_pct,area_px_media,area_pantalla_pct_media,area_pantalla_pct_max,area_ponderada_video_pct
+fcb,escena,12,824,192,897,309,33.2,21.84,8397.9,0.405,1.7529,0.0878
+fcb,rotulo,1,151,10,135,6,6.04,3.97,17542.0,0.846,1.054,0.0336
+fcb,total,13,975,202,1032,315,39.24,25.82,9814.0,0.4733,1.7529,0.1214
+spotify,escena,12,840,143,1947,1280,33.88,22.29,13801.7,0.6656,4.0591,0.1471
+spotify,rotulo,0,0,0,0,0,0.0,0.0,0.0,0.0,0.0,0.0
+spotify,total,12,840,143,1947,1280,33.88,22.29,13801.7,0.6656,4.0591,0.1471
+nike,escena,15,1228,308,55554,17233,49.36,32.47,110854.6,5.346,100.0,1.7276
+nike,rotulo,2,109,10,114,19,4.4,2.89,2288.9,0.1104,0.3423,0.0032
+nike,total,17,1228,318,55668,17252,49.36,32.47,111057.8,5.3558,100.0,1.7308

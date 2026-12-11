@@ -1,6 +1,6 @@
 """Umbrales y parámetros del proyecto en un solo lugar.
 
-Los valores marcados como INICIAL se calibran en las Etapas 3, 4 y 5 con el ground truth.
+Los valores marcados como INICIAL se calibran en las Etapas 3, 4, 5 y 6 con el ground truth.
 """
 import math
 from pathlib import Path
@@ -146,6 +146,17 @@ KLT_SUAVIZADO_ALPHA = 0.65    # factor EMA de suavizado del cuadrilátero para e
 TRACKING_REDETECT_INTERVAL = 15       # redetección periódica cada N fotogramas (0.6 s a 25 fps)
 TRACKING_MIN_IOU_CONSISTENCIA = 0.25  # IoU mínimo entre tracker clásico y cuadrilátero KLT
 TRACKING_USAR_KLT = True              # combinar esquinas Harris + KLT con el tracker clásico
+
+# --- Filtro de Kalman y asociación húngara (Etapa 6, calibrado) ----------
+KALMAN_Q_POS = 0.25                   # varianza ruido de proceso en centro y tamaño (px^2)
+KALMAN_Q_VEL = 0.05                   # varianza ruido de proceso en velocidades (px^2/frame^2)
+KALMAN_R_POS = 15.0                   # varianza ruido de medición base (amortigua saltos ~30 px)
+KALMAN_R_FACTOR_TRACKER = 1.25        # factor de ruido relativo cuando mide el tracker vs detector
+KALMAN_MAX_FRAMES_SIN_MEDICION = 6    # límite de fotogramas predichos sin medición (0.24 s a 25 fps)
+KALMAN_MIN_HITS_CONFIRMACION = 2      # mediciones mínimas para confirmar un track nuevo
+KALMAN_VEL_DAMPING_OCLUSION = 0.85    # amortiguación de velocidad durante coasting sin medición
+ASSOC_IOU_MIN = 0.25                  # IoU mínimo de compuerta espacial para asociar medición a track
+ASSOC_MAX_DIST_REL = 1.20             # distancia máxima entre centros relativa a max(w, h)
 
 # --- Evaluación / ground truth ---------------------------------------------
 MARCAS_EVALUADAS = tuple(BRANDS)                 # fcb, spotify, nike (kobe es reserva)
