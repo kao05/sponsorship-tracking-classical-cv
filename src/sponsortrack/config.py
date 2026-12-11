@@ -1,6 +1,6 @@
 """Umbrales y parámetros del proyecto en un solo lugar.
 
-Los valores marcados como INICIAL se calibran en las Etapas 3 y 4 con el ground truth.
+Los valores marcados como INICIAL se calibran en las Etapas 3, 4 y 5 con el ground truth.
 """
 import math
 from pathlib import Path
@@ -120,6 +120,32 @@ TM_PESO_COLOR = 0.04          # bonificación suave si la caja coincide con el m
 # Criterio de activación del respaldo (Etapa 4)
 FALLBACK_MIN_KEYPOINTS_REF = 15   # si la plantilla tiene menos keypoints, usar respaldo directo
 FALLBACK_MIN_INLIERS = MIN_INLIERS
+
+# --- Propagación temporal: Trackers clásicos (Etapa 5) --------------------
+TRACKERS_DISPONIBLES = ("csrt", "kcf", "mosse")
+TRACKER_TIPO_DEFAULT = "csrt" # CSRT ajusta escala/aspecto en camiseta; KCF/MOSSE son más rápidos
+TRACKER_MIN_AREA_FACTOR = 0.75  # tolerancia de área mínima respecto a MIN_LOGO_AREA_PX
+TRACKER_MIN_ESCALA_REL = 0.40   # reducción lineal mínima permitida respecto a la caja inicial
+TRACKER_MAX_ESCALA_REL = 2.50   # ampliación lineal máxima permitida respecto a la caja inicial
+TRACKER_MAX_SALTO_REL = 1.50    # desplazamiento máximo por cuadro relativo a max(w, h)
+
+# --- Propagación temporal: Esquinas de Harris + KLT (Etapa 5) -------------
+KLT_MAX_CORNERS = 40          # máximo de esquinas de Harris dentro del cuadrilátero
+KLT_HARRIS_QUALITY = 0.01     # nivel de calidad relativa de respuesta de Harris
+KLT_HARRIS_MIN_DIST = 4.0     # distancia euclidiana mínima entre esquinas (px)
+KLT_HARRIS_BLOCK_SIZE = 5     # vecindad de autocorrelación de gradientes
+KLT_HARRIS_K = 0.04           # parámetro libre del detector de Harris
+KLT_WIN_SIZE = (15, 15)       # ventana de integración Lucas-Kanade
+KLT_MAX_LEVEL = 3             # niveles de pirámide gaussiana
+KLT_FB_MAX_ERR_PX = 1.5       # error máximo de consistencia bidireccional (forward-backward)
+KLT_MIN_PUNTOS = 6            # mínimo de puntos sobrevivientes para mantener seguimiento
+KLT_RANSAC_THRESH = 3.0       # umbral de reproyección RANSAC para ajustar contorno (px)
+KLT_SUAVIZADO_ALPHA = 0.65    # factor EMA de suavizado del cuadrilátero para evitar parpadeo
+
+# --- Máquina de estados buscar <-> seguir (Etapa 5) -----------------------
+TRACKING_REDETECT_INTERVAL = 15       # redetección periódica cada N fotogramas (0.6 s a 25 fps)
+TRACKING_MIN_IOU_CONSISTENCIA = 0.25  # IoU mínimo entre tracker clásico y cuadrilátero KLT
+TRACKING_USAR_KLT = True              # combinar esquinas Harris + KLT con el tracker clásico
 
 # --- Evaluación / ground truth ---------------------------------------------
 MARCAS_EVALUADAS = tuple(BRANDS)                 # fcb, spotify, nike (kobe es reserva)
