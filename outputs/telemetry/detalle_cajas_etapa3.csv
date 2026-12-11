@@ -1,0 +1,10 @@
+frame,marca,superficie,bbox_gt,bbox_pred,iou,resultado
+1362,fcb,escena,"1181,606,80,84",,0.0,FN
+1362,spotify,escena,"1024,734,146,154",,0.0,FN
+1362,nike,escena,"966,578,84,51",,0.0,FN
+3466,fcb,escena,"1265,266,41,58",,0.0,FN
+3466,spotify,escena,"1200,298,48,92",,0.0,FN
+3585,fcb,rotulo,"1529,880,119,125","1528,881,120,121",0.9602,TP
+3608,fcb,rotulo,"1526,880,120,124",,0.0,FN
+3639,fcb,rotulo,"1526,879,124,130",,0.0,FN
+3661,fcb,rotulo,"1528,881,120,124",,0.0,FN

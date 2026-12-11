@@ -1,0 +1,10 @@
+marca,superficie,n_apariciones,frames_activos,frames_medidos,frames_seguidos,frames_predichos,tiempo_exposicion_s,exposicion_video_pct,area_px_media,area_pantalla_pct_media,area_pantalla_pct_max,area_ponderada_video_pct
+fcb,escena,0,0,0,0,0,0.0,0.0,0.0,0.0,0.0,0.0
+fcb,rotulo,0,0,0,0,0,0.0,0.0,0.0,0.0,0.0,0.0
+fcb,total,0,0,0,0,0,0.0,0.0,0.0,0.0,0.0,0.0
+spotify,escena,0,0,0,0,0,0.0,0.0,0.0,0.0,0.0,0.0
+spotify,rotulo,0,0,0,0,0,0.0,0.0,0.0,0.0,0.0,0.0
+spotify,total,0,0,0,0,0,0.0,0.0,0.0,0.0,0.0,0.0
+nike,escena,0,0,0,0,0,0.0,0.0,0.0,0.0,0.0,0.0
+nike,rotulo,0,0,0,0,0,0.0,0.0,0.0,0.0,0.0,0.0
+nike,total,0,0,0,0,0,0.0,0.0,0.0,0.0,0.0,0.0

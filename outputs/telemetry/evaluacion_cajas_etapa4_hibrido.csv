@@ -1,0 +1,11 @@
+marca,superficie,n_gt,n_pred,tp,fp,fn,precision,recall,f1,iou_medio_tp,iou_medio_gt
+fcb,escena,2,0,0,0,2,0.0,0.0,0.0,0.0,0.0
+fcb,rotulo,4,1,1,0,3,1.0,0.25,0.4,0.8991,0.2248
+fcb,total,6,1,1,0,5,1.0,0.1667,0.2857,0.8991,0.1499
+spotify,escena,2,0,0,0,2,0.0,0.0,0.0,0.0,0.0
+spotify,rotulo,0,0,0,0,0,0.0,0.0,0.0,0.0,0.0
+spotify,total,2,0,0,0,2,0.0,0.0,0.0,0.0,0.0
+nike,escena,1,0,0,0,1,0.0,0.0,0.0,0.0,0.0
+nike,rotulo,0,0,0,0,0,0.0,0.0,0.0,0.0,0.0
+nike,total,1,0,0,0,1,0.0,0.0,0.0,0.0,0.0
+global,total,9,1,1,0,8,1.0,0.1111,0.2,0.8991,0.0999

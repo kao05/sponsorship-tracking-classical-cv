@@ -1,0 +1,9 @@
+frame_id,timestamp,track_id,sponsor,superficie,bbox,area_px,area_pct,inliers,estado,origen
+6,0.24,spotify_2,spotify,escena,"932,766,56,56",3136,0.1512,87,medido,spotify_clasico@canny
+7,0.28,spotify_2,spotify,escena,"932,766,56,56",3136,0.1512,87,medido,spotify_clasico@canny
+8,0.32,spotify_2,spotify,escena,"932,766,56,56",3136,0.1512,87,predicho,spotify_clasico@canny
+9,0.36,spotify_2,spotify,escena,"932,766,56,56",3136,0.1512,87,predicho,spotify_clasico@canny
+10,0.4,spotify_2,spotify,escena,"932,766,56,56",3136,0.1512,87,predicho,spotify_clasico@canny
+11,0.44,spotify_2,spotify,escena,"932,766,56,56",3136,0.1512,87,predicho,spotify_clasico@canny
+12,0.48,spotify_2,spotify,escena,"932,766,56,56",3136,0.1512,87,predicho,spotify_clasico@canny
+13,0.52,spotify_2,spotify,escena,"932,766,56,56",3136,0.1512,87,predicho,spotify_clasico@canny

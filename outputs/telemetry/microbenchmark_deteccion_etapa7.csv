@@ -1,0 +1,6 @@
+metodo,hilos,frames_evaluados,prep_offline_ms,latencia_media_ms,latencia_p95_ms,fps_deteccion_pura,cpu_tiempo_s,detecciones_totales
+sift,6,15,106.6,154.44,171.07,6.48,4.484,0
+orb,6,15,624.3,49.94,91.07,20.02,1.75,0
+akaze,6,15,99.0,131.18,144.55,7.62,4.5,0
+template,6,15,316.0,484.05,503.62,2.07,7.125,0
+hibrido,6,15,334.1,532.56,579.31,1.88,8.734,0

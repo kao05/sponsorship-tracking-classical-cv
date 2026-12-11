@@ -1,0 +1,11 @@
+configuracion,descripcion,metodo,tracker,kalman,cada,hilos,frames_procesados,tiempo_total_s,fps_efectivos,latencia_ms_frame,speedup_vs_sift,cpu_tiempo_s,cpu_pct_proceso,cpu_pct_sistema,ram_inicio_mb,ram_pico_mb,delta_ram_mb,registros_totales,frames_medidos,frames_seguidos,frames_predichos,f1_temporal,f1_cajas,iou_medio_tp,mae_exposicion_s
+sift_solo,Detector SIFT sin tracking,sift,ninguno,False,5,6,300,38.01,7.89,126.7,1.0,258.5,677.8,56.5,303.61,880.67,577.06,0,0,0,0,0.0,0.0,0.0,0.0
+orb_solo,Detector ORB sin tracking,orb,ninguno,False,5,6,300,31.43,9.55,104.77,1.21,242.094,767.7,64.0,304.18,441.01,136.83,0,0,0,0,0.0,0.0,0.0,0.0
+akaze_solo,Detector AKAZE sin tracking,akaze,ninguno,False,5,6,300,35.32,8.49,117.73,1.08,253.578,715.7,59.6,310.91,612.64,301.73,0,0,0,0,0.0,0.0,0.0,0.0
+template_solo,Template Matching Canny sin tracking,template,ninguno,False,5,6,300,61.85,4.85,206.17,0.61,265.219,427.2,35.6,305.76,448.02,142.26,1,1,0,0,0.0,0.0,0.0,0.0
+hibrido_solo,Detector hibrido (ORB + Canny) sin tracking,hibrido,ninguno,False,5,6,300,64.2,4.67,214.0,0.59,264.75,410.2,34.2,309.74,449.77,140.03,1,1,0,0,0.0,0.0,0.0,0.0
+hibrido_mosse,Hibrido + MOSSE + KLT (sin Kalman),hibrido,mosse,False,5,6,300,64.83,4.63,216.1,0.59,266.656,409.2,34.1,305.97,449.54,143.57,3,2,1,0,0.0,0.0,0.0,0.0
+hibrido_kcf,Hibrido + KCF + KLT (sin Kalman),hibrido,kcf,False,5,6,300,64.61,4.64,215.37,0.59,267.906,412.5,34.4,317.39,451.0,133.61,3,2,1,0,0.0,0.0,0.0,0.0
+hibrido_csrt,Hibrido + CSRT + KLT (sin Kalman),hibrido,csrt,False,5,6,300,65.79,4.56,219.3,0.58,274.344,414.9,34.6,317.56,451.43,133.87,3,2,1,0,0.0,0.0,0.0,0.0
+hibrido_kcf_kalman,Hibrido + KCF + KLT + Kalman/Hungaro,hibrido,kcf,True,5,6,300,65.38,4.59,217.93,0.58,277.156,421.7,35.1,309.25,448.96,139.71,8,2,0,6,0.0,0.0,0.0,0.0
+hibrido_csrt_kalman,Hibrido + CSRT + KLT + Kalman/Hungaro,hibrido,csrt,True,5,6,300,66.29,4.53,220.97,0.57,273.812,410.9,34.2,314.47,449.98,135.51,8,2,0,6,0.0,0.0,0.0,0.0

@@ -1,0 +1,4 @@
+frame_id,timestamp,track_id,sponsor,superficie,bbox,area_px,area_pct,inliers,estado,origen
+5,0.2,spotify_1,spotify,escena,"932,905,56,56",3136,0.1512,87,medido,spotify_clasico@canny
+6,0.24,spotify_1,spotify,escena,"932,766,56,56",3136,0.1512,87,medido,spotify_clasico@canny
+7,0.28,spotify_1,spotify,escena,"931,766,58,57",3306,0.1594,15,seguido,spotify_clasico@canny+trk:mosse+klt
